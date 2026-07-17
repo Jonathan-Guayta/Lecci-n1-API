@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>JSONPlaceholder - Posts</title>
+
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            margin:20px;
+            background:#f5f5f5;
+        }
+
+        h1{
+            color:#333;
+        }
+
+        section{
+            background:white;
+            padding:15px;
+            margin-bottom:20px;
+            border-radius:8px;
+            box-shadow:0 0 5px rgba(0,0,0,.15);
+        }
+
+        input, textarea, button{
+            margin:5px;
+            padding:8px;
+        }
+
+        textarea{
+            width:300px;
+            height:80px;
+        }
+
+        .post{
+            border:1px solid #ccc;
+            border-radius:5px;
+            padding:10px;
+            margin-top:10px;
+            background:white;
+        }
+
+        .error{
+            color:red;
+            font-weight:bold;
+        }
+
+    </style>
+</head>
+<body>
+
+<h1>Consumo de API JSONPlaceholder</h1>
+
+<section>
+
+    <button onclick="obtenerPosts()">
+        Obtener publicaciones
+    </button>
+
+</section>
+
+<section>
+
+    <h3>Buscar publicación por ID</h3>
+
+    <input
+        type="number"
+        id="postId"
+        placeholder="ID">
+
+    <button onclick="buscarPost()">
+        Buscar
+    </button>
+
+</section>
+
+<section>
+
+    <h3>Filtrar por Usuario</h3>
+
+    <input
+        type="number"
+        id="userId"
+        placeholder="User ID">
+
+    <button onclick="filtrarUsuario()">
+        Filtrar
+    </button>
+
+</section>
+
+<section>
+
+    <h3>Crear publicación</h3>
+
+    <input
+        id="nuevoUserId"
+        type="number"
+        placeholder="User ID">
+
+    <br>
+
+    <input
+        id="nuevoTitulo"
+        type="text"
+        placeholder="Título">
+
+    <br>
+
+    <textarea
+        id="nuevoContenido"
+        placeholder="Contenido"></textarea>
+
+    <br>
+
+    <button onclick="crearPost()">
+        Crear
+    </button>
+
+</section>
+
+<section>
+
+    <h3>Actualizar título</h3>
+
+    <input
+        type="number"
+        id="actualizarId"
+        placeholder="ID">
+
+    <input
+        type="text"
+        id="nuevoTituloPatch"
+        placeholder="Nuevo título">
+
+    <button onclick="actualizarTitulo()">
+        Actualizar
+    </button>
+
+</section>
+
+<section>
+
+    <h3>Eliminar publicación</h3>
+
+    <input
+        type="number"
+        id="eliminarId"
+        placeholder="ID">
+
+    <button onclick="eliminarPost()">
+        Eliminar
+    </button>
+
+</section>
+
+<section>
+
+    <h2>Resultado</h2>
+
+    <div id="resultado"></div>
+
+</section>
+
+<script src="leccion1API.js"></script>
+
+</body>
+</html>
